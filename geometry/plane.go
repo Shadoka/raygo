@@ -49,7 +49,7 @@ func (p *Plane) SetMaterial(m Material) {
 func (p *Plane) Equals(other Shape) bool {
 	return reflect.TypeOf(p) == reflect.TypeOf(other) &&
 		p.Transform.Equals(other.GetTransform()) &&
-		p.Material.Equals(*other.GetMaterial()) &&
+		p.Material.Equals(other.GetMaterial()) &&
 		p.Parent == other.GetParent()
 }
 
@@ -102,7 +102,11 @@ func (p *Plane) CalculateInverseTransform() {
 	p.InverseTransform = p.Transform.Inverse()
 }
 
-func (p *Plane) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
+func (p *Plane) GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
+}
+
+func (p *Plane) SetTexture(t *Texture) {
+	p.Material.Texture = t
 }

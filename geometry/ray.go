@@ -29,8 +29,12 @@ type IntersectionComputations struct {
 	Inside         bool
 	OverPoint      math.Point
 	UnderPoint     math.Point
-	N1             float64
-	N2             float64
+	// refractive indices
+	N1 float64
+	N2 float64
+	// uv values in case of OBJ intersection
+	U float64
+	V float64
 }
 
 func CreateRay(origin math.Point, direction math.Vector) Ray {
@@ -104,6 +108,7 @@ func SortIntersections(xs []Intersection) {
 
 func (i Intersection) PrepareComputation(r Ray, xs []Intersection) IntersectionComputations {
 	p := r.Position(i.IntersectionAt)
+	// TODO: if we are to implement mtl - do sth with bump (or map_bump) value here?
 	normal := i.Object.NormalAt(p, i)
 	eye := r.Direction.Negate()
 
@@ -117,6 +122,7 @@ func (i Intersection) PrepareComputation(r Ray, xs []Intersection) IntersectionC
 	underP := p.Subtract(normal.Mul(math.EPSILON))
 	reflect := r.Direction.Reflect(normal)
 
+	// TODO: if we are to implement mtl - do sth with Ni value here?
 	n1, n2 := i.findRefractiveIndices(xs)
 
 	return IntersectionComputations{
@@ -131,6 +137,8 @@ func (i Intersection) PrepareComputation(r Ray, xs []Intersection) IntersectionC
 		Reflectv:       reflect,
 		N1:             n1,
 		N2:             n2,
+		U:              i.U,
+		V:              i.V,
 	}
 }
 

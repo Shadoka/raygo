@@ -15,7 +15,7 @@ type Material struct {
 	Reflective      float64
 	Transparency    float64
 	RefractiveIndex float64
-	Texture         Texture
+	Texture         *Texture
 }
 
 func CreateMaterial(c math.Color,
@@ -82,12 +82,16 @@ func (m *Material) SetRefractiveIndex(ri float64) {
 }
 
 func (m *Material) SetTexture(file string) {
-	m.Texture = Texture{
+	m.Texture = &Texture{
 		File: file,
 	}
 }
 
-func (m Material) Equals(other Material) bool {
+func (m *Material) HasTexture() bool {
+	return m.Texture != nil
+}
+
+func (m *Material) Equals(other *Material) bool {
 	patternEquals := true
 	if (m.Pattern == nil && other.Pattern != nil) ||
 		(m.Pattern != nil && other.Pattern == nil) {

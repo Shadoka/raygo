@@ -43,10 +43,11 @@ func CreatePurpleBall(dimension int) *canvas.Canvas {
 
 			if g.Hit(xs) != nil {
 				inters := g.Hit(xs)
+				precomps := inters.PrepareComputation(r, xs)
 				point := r.Position(inters.IntersectionAt)
-				normalv := inters.Object.NormalAt(point, *inters)
-				eyev := r.Direction.Negate()
-				color := lighting.PhongLighting(*inters.Object.GetMaterial(), inters.Object, light, point, eyev, normalv, false)
+
+				color := lighting.PhongLighting(*inters.Object.GetMaterial(), light, point,
+					false, precomps)
 				canvas.WritePixel(x, y, color)
 			}
 		}

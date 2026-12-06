@@ -19,7 +19,23 @@ func TestLightingEyeBetweenLightAndSurface(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 0.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(1.9, 1.9, 1.9)
 
-	actual := PhongLighting(m, s, light, p, eyev, normalv, false)
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	actual := PhongLighting(m, light, p, false, precomp)
 
 	assert.Assert(t, expected.Equals(actual))
 }
@@ -34,7 +50,23 @@ func TestLightingEyeOffsetBetweenLightAndSurface(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 0.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(1.0, 1.0, 1.0)
 
-	assert.Assert(t, expected.Equals(PhongLighting(m, s, light, p, eyev, normalv, false)))
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	assert.Assert(t, expected.Equals(PhongLighting(m, light, p, false, precomp)))
 }
 
 func TestLightingEyeBetweenLightOffsetAndSurface(t *testing.T) {
@@ -47,7 +79,23 @@ func TestLightingEyeBetweenLightOffsetAndSurface(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 10.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(0.7364, 0.7364, 0.7364)
 
-	assert.Assert(t, expected.Equals(PhongLighting(m, s, light, p, eyev, normalv, false)))
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	assert.Assert(t, expected.Equals(PhongLighting(m, light, p, false, precomp)))
 }
 
 func TestLightingEyeInReflectionVector(t *testing.T) {
@@ -60,7 +108,23 @@ func TestLightingEyeInReflectionVector(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 10.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(1.6364, 1.6364, 1.6364)
 
-	assert.Assert(t, expected.Equals(PhongLighting(m, s, light, p, eyev, normalv, false)))
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	assert.Assert(t, expected.Equals(PhongLighting(m, light, p, false, precomp)))
 }
 
 func TestLightingLightBehindSurface(t *testing.T) {
@@ -73,7 +137,23 @@ func TestLightingLightBehindSurface(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 10.0, 10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(0.1, 0.1, 0.1)
 
-	assert.Assert(t, expected.Equals(PhongLighting(m, s, light, p, eyev, normalv, false)))
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	assert.Assert(t, expected.Equals(PhongLighting(m, light, p, false, precomp)))
 }
 
 func TestLightingEyeBetweenLightAndSurfaceShadow(t *testing.T) {
@@ -86,7 +166,23 @@ func TestLightingEyeBetweenLightAndSurfaceShadow(t *testing.T) {
 	light := CreateLight(math.CreatePoint(0.0, 0.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 	expected := math.CreateColor(0.1, 0.1, 0.1)
 
-	actual := PhongLighting(m, s, light, p, eyev, normalv, true)
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	actual := PhongLighting(m, light, p, true, precomp)
 
 	assert.Assert(t, expected.Equals(actual))
 }
@@ -108,8 +204,24 @@ func TestMaterialWithPattern(t *testing.T) {
 	normalv := math.CreateVector(0.0, 0.0, -1.0)
 	light := CreateLight(math.CreatePoint(0.0, 0.0, -10.0), math.CreateColor(1.0, 1.0, 1.0))
 
-	c1 := PhongLighting(m, s, light, math.CreatePoint(0.9, 0.0, 0.0), eyev, normalv, false)
-	c2 := PhongLighting(m, s, light, math.CreatePoint(1.1, 0.0, 0.0), eyev, normalv, false)
+	precomp := g.IntersectionComputations{
+		IntersectionAt: 0,
+		Object:         s,
+		Point:          math.Point{},
+		Eyev:           eyev,
+		Normalv:        normalv,
+		Reflectv:       math.Vector{},
+		Inside:         false,
+		OverPoint:      math.Point{},
+		UnderPoint:     math.Point{},
+		N1:             0,
+		N2:             0,
+		U:              0,
+		V:              0,
+	}
+
+	c1 := PhongLighting(m, light, math.CreatePoint(0.9, 0.0, 0.0), false, precomp)
+	c2 := PhongLighting(m, light, math.CreatePoint(1.1, 0.0, 0.0), false, precomp)
 
 	assert.Assert(t, white.Equals(c1))
 	assert.Assert(t, black.Equals(c2))

@@ -350,7 +350,7 @@ func calculateInverseTransforms() {
 
 func loadTextures(directory string) {
 	for _, m := range raygoMaterials {
-		if m.Texture.Exists() {
+		if m.HasTexture() {
 			m.Texture.InitTexture(directory)
 		}
 	}
@@ -497,7 +497,7 @@ func createRaygoMaterials() {
 		}
 
 		if ym.Texture != nil {
-			m.Texture = geometry.Texture{
+			m.Texture = &geometry.Texture{
 				File:    ym.Texture.File,
 				Cubemap: ym.Texture.Cubemap,
 			}
@@ -654,6 +654,8 @@ func createRaygoObjects(directory string) {
 		if yo.Material != "" {
 			objGroup.Material = *raygoMaterials[yo.Material]
 		}
+
+		objGroup.SetTexture(objGroup.Material.Texture)
 
 		raygoShapes[name] = objGroup
 	}
