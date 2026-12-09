@@ -141,7 +141,9 @@ func (t *Triangle) GetMaterial() *Material {
 
 func (t *Triangle) NormalAt(p math.Point, hit Intersection) math.Vector {
 	if t.Smooth {
-		return t.localTriangleNormalAt(hit).Normalize()
+		objectNormal := t.localTriangleNormalAt(hit)
+		worldNormal := t.GetFullTransform().Inverse().Transpose().MulT(objectNormal)
+		return worldNormal.Normalize()
 	}
 	return t.Normal
 }
@@ -231,4 +233,11 @@ func (t *Triangle) CalculateInverseTransform() {
 func (t *Triangle) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
+}
+
+func (t *Triangle) GetFullTransform() math.Matrix {
+	if t.GetParent() != nil {
+		return t.GetParent().GetFullTransform().MulM(t.Transform)
+	}
+	return t.Transform
 }
