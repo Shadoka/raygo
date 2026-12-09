@@ -193,7 +193,7 @@ func (c *Cone) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
 
 func (c *Cone) GetFullTransform() math.Matrix {
 	if c.GetParent() != nil {
-		return c.GetParent().GetTransform().MulM(c.Transform)
+		return c.GetParent().GetFullTransform().MulM(c.Transform)
 	}
 	return c.Transform
 }

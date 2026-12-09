@@ -126,7 +126,7 @@ func (s *Sphere) GetUvCoordinate(_ math.Point, direction math.Vector) Texel {
 
 func (s *Sphere) GetFullTransform() math.Matrix {
 	if s.GetParent() != nil {
-		return s.GetParent().GetTransform().MulM(s.Transform)
+		return s.GetParent().GetFullTransform().MulM(s.Transform)
 	}
 	return s.Transform
 }
