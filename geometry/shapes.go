@@ -19,6 +19,8 @@ type Shape interface {
 	GetInverseTransform() math.Matrix
 	CalculateInverseTransform()
 	GetUvCoordinate(point math.Point, direction math.Vector) Texel
+	// TODO: Cache?
+	GetFullTransform() math.Matrix
 }
 
 func GetCenter(s Shape) math.Point {

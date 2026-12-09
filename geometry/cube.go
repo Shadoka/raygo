@@ -184,3 +184,10 @@ func (c *Cube) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
 		F: f,
 	}
 }
+
+func (c *Cube) GetFullTransform() math.Matrix {
+	if c.GetParent() != nil {
+		return c.GetParent().GetTransform().MulM(c.Transform)
+	}
+	return c.Transform
+}

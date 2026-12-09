@@ -14,6 +14,8 @@ documentation will be about the elements that you can use in your YAML descripti
 | -f <path>   | Input file | `./raygo -f teapot-scene.yaml` | ✔️ |
 | -o <name>   |  Output file name  | `./raygo -f teapot-scene.yaml -o teapot` | ✖️ (default: 'default') |
 | --aa   |  Flag to enable antialiasing  | `./raygo -f teapot-scene.yaml -o teapot --png --aa` | ✖️ (default: off) |
+| --cpu   |  Flag to enable cpu profiling (creates cpu.pprof)  | `./raygo -f teapot-scene.yaml -o teapot --cpu` | ✖️ (default: off) |
+| --st   |  Flag to enforce singlethreaded rendering  | `./raygo -f teapot-scene.yaml -o teapot --st` | ✖️ (default: off) |
 
 Example:
 

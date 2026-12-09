@@ -123,3 +123,10 @@ func (s *Sphere) GetUvCoordinate(_ math.Point, direction math.Vector) Texel {
 		F: UNDEFINED,
 	}
 }
+
+func (s *Sphere) GetFullTransform() math.Matrix {
+	if s.GetParent() != nil {
+		return s.GetParent().GetTransform().MulM(s.Transform)
+	}
+	return s.Transform
+}

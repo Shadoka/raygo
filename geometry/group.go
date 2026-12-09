@@ -152,3 +152,10 @@ func (g *Group) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
 }
+
+func (g *Group) GetFullTransform() math.Matrix {
+	if g.GetParent() != nil {
+		return g.GetParent().GetTransform().MulM(g.Transform)
+	}
+	return g.Transform
+}

@@ -106,3 +106,10 @@ func (p *Plane) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
 }
+
+func (p *Plane) GetFullTransform() math.Matrix {
+	if p.GetParent() != nil {
+		return p.GetParent().GetTransform().MulM(p.Transform)
+	}
+	return p.Transform
+}
