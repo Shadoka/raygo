@@ -59,10 +59,10 @@ func (w *World) ShadeHit(comp g.IntersectionComputations, remainingReflections i
 	shadowed := w.IsShadowed(comp.OverPoint)
 
 	surfaceColor := lighting.PhongLighting(*comp.Object.GetMaterial(),
-		comp.Object,
 		*w.Light,
-		comp.OverPoint, comp.Eyev, comp.Normalv,
-		shadowed)
+		comp.OverPoint,
+		shadowed,
+		comp)
 
 	reflectedColor := w.ReflectedColor(comp, remainingReflections)
 	refractedColor := w.RefractedColor(comp, remainingReflections)

@@ -1,7 +1,6 @@
 package geometry
 
 import (
-	"log"
 	gomath "math"
 	"raygo/math"
 	"reflect"
@@ -95,7 +94,7 @@ func (t *Triangle) AddSmoothingInformation(n1 math.Vector, n2 math.Vector, n3 ma
 func (t *Triangle) Equals(other Shape) bool {
 	result := reflect.TypeOf(t) == reflect.TypeOf(other) &&
 		t.Transform.Equals(other.GetTransform()) &&
-		t.Material.Equals(*other.GetMaterial()) &&
+		t.Material.Equals(other.GetMaterial()) &&
 		t.Parent == other.GetParent()
 
 	if result {
@@ -230,9 +229,23 @@ func (t *Triangle) CalculateInverseTransform() {
 	t.InverseTransform = t.Transform.Inverse()
 }
 
-func (t *Triangle) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
-	log.Fatal("GetUvCoordinate NOP")
-	return Texel{}
+func (t *Triangle) GetUvCoordinate(_ math.Point, precomp IntersectionComputations) Texel {
+	u := precomp.U
+	v := precomp.V
+
+	w := 1 - u - v
+	texU := w*t.T1.X + u*t.T2.X + v*t.T3.X
+	texV := w*t.T1.Y + u*t.T2.Y + v*t.T3.Y
+	texV = 1 - texV
+	return Texel{
+		U: texU,
+		V: texV,
+		F: UNDEFINED,
+	}
+}
+
+func (t *Triangle) SetTexture(tx *Texture) {
+	t.Material.Texture = tx
 }
 
 func (t *Triangle) GetFullTransform() math.Matrix {

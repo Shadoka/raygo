@@ -34,7 +34,7 @@ func (g *Group) Equals(other Shape) bool {
 	if reflect.TypeOf(g) == reflect.TypeOf(other) {
 		otherGroup := other.(*Group) // does this crash when other is Group and not *Group?
 		return g.Id == otherGroup.Id &&
-			g.Material.Equals(otherGroup.Material) &&
+			g.Material.Equals(otherGroup.GetMaterial()) &&
 			g.Transform.Equals(otherGroup.Transform) &&
 			len(g.Children) == len(otherGroup.Children) && // TODO: do equals here, too lazy now
 			g.Parent == otherGroup.Parent
@@ -131,6 +131,14 @@ func (g *Group) Bounds() *Bounds {
 	return g.CachedBoundingBox
 }
 
+func (g *Group) SetTexture(t *Texture) {
+	// NOTE: Are there more complex OBJs that have different textures for different subgroups?
+	// solution could be to start with topmost group and cascade down
+	for _, child := range g.Children {
+		child.SetTexture(t)
+	}
+}
+
 func (g *Group) GetInverseTransform() math.Matrix {
 	return g.InverseTransform
 }
@@ -148,7 +156,7 @@ func (g *Group) CalculateInverseTransform() {
 	wg.Wait()
 }
 
-func (g *Group) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
+func (g *Group) GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
 }

@@ -18,9 +18,10 @@ type Shape interface {
 	Bounds() *Bounds
 	GetInverseTransform() math.Matrix
 	CalculateInverseTransform()
-	GetUvCoordinate(point math.Point, direction math.Vector) Texel
 	// TODO: Cache?
 	GetFullTransform() math.Matrix
+	GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel
+	SetTexture(t *Texture)
 }
 
 func GetCenter(s Shape) math.Point {

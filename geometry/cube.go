@@ -56,7 +56,7 @@ func (c *Cube) SetParent(g *Group) {
 func (c *Cube) Equals(other Shape) bool {
 	return reflect.TypeOf(c) == reflect.TypeOf(other) &&
 		c.Transform.Equals(other.GetTransform()) &&
-		c.Material.Equals(*other.GetMaterial()) &&
+		c.Material.Equals(other.GetMaterial()) &&
 		c.Parent == other.GetParent()
 }
 
@@ -147,7 +147,7 @@ func (c *Cube) CalculateInverseTransform() {
 }
 
 // TODO: Cube Map textures?
-func (c *Cube) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
+func (c *Cube) GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel {
 	absP := point.Abs()
 	u, v := 0.0, 0.0
 	f := UNDEFINED
@@ -190,4 +190,8 @@ func (c *Cube) GetFullTransform() math.Matrix {
 		return c.GetParent().GetFullTransform().MulM(c.Transform)
 	}
 	return c.Transform
+}
+
+func (c *Cube) SetTexture(t *Texture) {
+	c.Material.Texture = t
 }

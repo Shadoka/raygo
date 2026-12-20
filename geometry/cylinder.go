@@ -63,7 +63,7 @@ func (c *Cylinder) SetParent(g *Group) {
 func (c *Cylinder) Equals(other Shape) bool {
 	return reflect.TypeOf(c) == reflect.TypeOf(other) &&
 		c.Transform.Equals(other.GetTransform()) &&
-		c.Material.Equals(*other.GetMaterial()) &&
+		c.Material.Equals(other.GetMaterial()) &&
 		c.Parent == other.GetParent()
 }
 
@@ -174,7 +174,7 @@ func (c *Cylinder) CalculateInverseTransform() {
 	c.InverseTransform = c.Transform.Inverse()
 }
 
-func (c *Cylinder) GetUvCoordinate(point math.Point, direction math.Vector) Texel {
+func (c *Cylinder) GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel {
 	log.Fatal("GetUvCoordinate NOP")
 	return Texel{}
 }
@@ -184,4 +184,8 @@ func (c *Cylinder) GetFullTransform() math.Matrix {
 		return c.GetParent().GetFullTransform().MulM(c.Transform)
 	}
 	return c.Transform
+}
+
+func (c *Cylinder) SetTexture(t *Texture) {
+	c.Material.Texture = t
 }

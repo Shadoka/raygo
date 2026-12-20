@@ -6,11 +6,12 @@ import (
 	"raygo/math"
 )
 
-func PhongLighting(m g.Material, obj g.Shape, light Light, position math.Point, eyev math.Vector, normalv math.Vector, inShadow bool) math.Color {
+func PhongLighting(m g.Material, light Light, position math.Point, inShadow bool, precomp g.IntersectionComputations) math.Color {
 	color := m.Color
-	if m.Texture.Exists() {
+	obj := precomp.Object
+	if m.HasTexture() {
 		pointObjSpace := obj.GetInverseTransform().MulT(position)
-		texel := obj.GetUvCoordinate(pointObjSpace, normalv)
+		texel := obj.GetUvCoordinate(pointObjSpace, precomp)
 		color = m.Texture.ColorAt(texel)
 	} else if m.Pattern != nil {
 		color = m.Pattern.ColorAtObject(position, obj)
@@ -32,7 +33,7 @@ func PhongLighting(m g.Material, obj g.Shape, light Light, position math.Point, 
 	// lightDotNormal represents the cosine of the angle between the
 	// light vector and the normal vector. A negative number means the
 	// light is on the other side of the surface.
-	lightDotNormal := lightv.Dot(normalv)
+	lightDotNormal := lightv.Dot(precomp.Normalv)
 	diffuse := math.CreateColor(0.0, 0.0, 0.0)
 	specular := math.CreateColor(0.0, 0.0, 0.0)
 	if lightDotNormal >= 0 {
@@ -42,8 +43,8 @@ func PhongLighting(m g.Material, obj g.Shape, light Light, position math.Point, 
 		// reflectDotEye represents the cosine of the angle between the
 		// reflection vector and the eye vector. A negative number means the
 		// light reflects away from the eye
-		reflectv := lightv.Negate().Reflect(normalv)
-		reflectDotEye := reflectv.Dot(eyev)
+		reflectv := lightv.Negate().Reflect(precomp.Normalv)
+		reflectDotEye := reflectv.Dot(precomp.Eyev)
 
 		if reflectDotEye > 0 {
 			// compute the specular contribution

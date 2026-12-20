@@ -39,7 +39,7 @@ func CreateGlassSphere() *Sphere {
 func (s *Sphere) Equals(other Shape) bool {
 	return reflect.TypeOf(s) == reflect.TypeOf(other) &&
 		s.Transform.Equals(other.GetTransform()) &&
-		s.Material.Equals(*other.GetMaterial()) &&
+		s.Material.Equals(other.GetMaterial()) &&
 		s.Parent == other.GetParent()
 }
 
@@ -114,7 +114,8 @@ func (s *Sphere) CalculateInverseTransform() {
 	s.InverseTransform = s.Transform.Inverse()
 }
 
-func (s *Sphere) GetUvCoordinate(_ math.Point, direction math.Vector) Texel {
+func (s *Sphere) GetUvCoordinate(_ math.Point, precomp IntersectionComputations) Texel {
+	direction := precomp.Normalv
 	u := 0.5 - gomath.Atan2(direction.Z, direction.X)/(2.*gomath.Pi)
 	v := 0.5 + gomath.Asin(direction.Y)/gomath.Pi
 	return Texel{
@@ -129,4 +130,8 @@ func (s *Sphere) GetFullTransform() math.Matrix {
 		return s.GetParent().GetFullTransform().MulM(s.Transform)
 	}
 	return s.Transform
+}
+
+func (s *Sphere) SetTexture(t *Texture) {
+	s.Material.Texture = t
 }
