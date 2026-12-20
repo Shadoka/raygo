@@ -14,10 +14,12 @@ documentation will be about the elements that you can use in your YAML descripti
 | -f <path>   | Input file | `./raygo -f teapot-scene.yaml` | ✔️ |
 | -o <name>   |  Output file name  | `./raygo -f teapot-scene.yaml -o teapot` | ✖️ (default: 'default') |
 | --aa   |  Flag to enable antialiasing  | `./raygo -f teapot-scene.yaml -o teapot --png --aa` | ✖️ (default: off) |
+| --cpu   |  Flag to enable cpu profiling (creates cpu.pprof)  | `./raygo -f teapot-scene.yaml -o teapot --cpu` | ✖️ (default: off) |
+| --st   |  Flag to enforce singlethreaded rendering  | `./raygo -f teapot-scene.yaml -o teapot --st` | ✖️ (default: off) |
 
 Example:
 
-![Teapot GIF](examples/teapot.gif)
+![Teapot GIF](examples/teapot_fixed.gif)
 
 <details>
 
@@ -300,11 +302,11 @@ takes a little bit more than twice as long on my system.
 
 Example for no antialiasing:
 
-![No antialiasing](examples/teapot_no_aa.png)
+![No antialiasing](examples/teapot_no_aa_fixed.png)
 
 Example with antialiasing turned on:
 
-![With antialiasing](examples/teapot_aa.png)
+![With antialiasing](examples/teapot_aa_fixed.png)
 
 ### Texture mapping
 

@@ -18,6 +18,8 @@ type Shape interface {
 	Bounds() *Bounds
 	GetInverseTransform() math.Matrix
 	CalculateInverseTransform()
+	// TODO: Cache?
+	GetFullTransform() math.Matrix
 	GetUvCoordinate(point math.Point, precomp IntersectionComputations) Texel
 	SetTexture(t *Texture)
 }

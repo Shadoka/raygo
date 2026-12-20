@@ -107,6 +107,13 @@ func (p *Plane) GetUvCoordinate(point math.Point, precomp IntersectionComputatio
 	return Texel{}
 }
 
+func (p *Plane) GetFullTransform() math.Matrix {
+	if p.GetParent() != nil {
+		return p.GetParent().GetFullTransform().MulM(p.Transform)
+	}
+	return p.Transform
+}
+
 func (p *Plane) SetTexture(t *Texture) {
 	p.Material.Texture = t
 }

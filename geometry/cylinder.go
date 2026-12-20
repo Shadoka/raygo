@@ -179,6 +179,13 @@ func (c *Cylinder) GetUvCoordinate(point math.Point, precomp IntersectionComputa
 	return Texel{}
 }
 
+func (c *Cylinder) GetFullTransform() math.Matrix {
+	if c.GetParent() != nil {
+		return c.GetParent().GetFullTransform().MulM(c.Transform)
+	}
+	return c.Transform
+}
+
 func (c *Cylinder) SetTexture(t *Texture) {
 	c.Material.Texture = t
 }

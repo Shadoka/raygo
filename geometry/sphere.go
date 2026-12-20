@@ -125,6 +125,13 @@ func (s *Sphere) GetUvCoordinate(_ math.Point, precomp IntersectionComputations)
 	}
 }
 
+func (s *Sphere) GetFullTransform() math.Matrix {
+	if s.GetParent() != nil {
+		return s.GetParent().GetFullTransform().MulM(s.Transform)
+	}
+	return s.Transform
+}
+
 func (s *Sphere) SetTexture(t *Texture) {
 	s.Material.Texture = t
 }

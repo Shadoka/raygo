@@ -140,7 +140,9 @@ func (t *Triangle) GetMaterial() *Material {
 
 func (t *Triangle) NormalAt(p math.Point, hit Intersection) math.Vector {
 	if t.Smooth {
-		return t.localTriangleNormalAt(hit).Normalize()
+		objectNormal := t.localTriangleNormalAt(hit)
+		worldNormal := t.GetFullTransform().Inverse().Transpose().MulT(objectNormal)
+		return worldNormal.Normalize()
 	}
 	return t.Normal
 }
@@ -244,4 +246,11 @@ func (t *Triangle) GetUvCoordinate(_ math.Point, precomp IntersectionComputation
 
 func (t *Triangle) SetTexture(tx *Texture) {
 	t.Material.Texture = tx
+}
+
+func (t *Triangle) GetFullTransform() math.Matrix {
+	if t.GetParent() != nil {
+		return t.GetParent().GetFullTransform().MulM(t.Transform)
+	}
+	return t.Transform
 }
